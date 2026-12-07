@@ -28,7 +28,7 @@ No code yet. When the first code lands, its pull request adds the commands here.
 ## Git
 
 - Branch from `main`. Never commit to `main`. Open a pull request.
-- Only the person named in `docs/development/WORKFLOW.md` section 9 merges to `main`.
+- Only an approved repository maintainer may merge to `main` (per `docs/development/WORKFLOW.md`).
 - `git status` before `git add`; add only the files the task names. If `.env` or a key file appears, stop.
 - Never force-push `main`. If a push is rejected, pull and reconcile.
 - Commit message: one sentence, what and why.
