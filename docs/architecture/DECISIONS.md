@@ -49,3 +49,19 @@ A meeting note or pull request may say a decision was made; it links the entry h
 **Rejected:** pasting the policy into `AGENTS.md` or `CONTRIBUTING.md`.
 
 **Why:** a long instruction file gets skipped; the policy itself must be committed to count.
+
+## 2026-12-07 — `main` is protected on GitHub
+
+**Decided:** branch protection on `main`: changes only through a pull request, no force-push, no deletion, conversations resolved before merge, and the rule applies to admins too. Required approvals: 0, because GitHub does not let the only maintainer approve their own pull request.
+
+**Rejected:** relying on the written rules alone; requiring 1 approval while there is only one person (it would block every merge).
+
+**Why:** section 5 should hold even when an agent or a tired human forgets it. Raise required approvals to 1 when a second reviewer joins.
+
+## 2026-12-07 — Issue and pull request templates, labels
+
+**Decided:** a single issue form (`.github/ISSUE_TEMPLATE/task.yml`) with owner, role, deliverable path, dependencies, acceptance criteria, and a safety check; blank issues disabled; a pull request template with the section 5, 6 and 8 checks. Labels: `review: execution`, `review: risk`, `status: ready`, `status: in progress`, `status: blocked`.
+
+**Rejected:** separate templates per role; GitHub Projects as a second task list.
+
+**Why:** section 11 requires those fields on every shared issue; status lives on the issue as a label.

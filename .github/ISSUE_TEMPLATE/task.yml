@@ -1,0 +1,71 @@
+name: Task
+description: One unit of work with one owner (policy section 11).
+labels: ["status: ready"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One issue, one owner. Acceptance criteria must be specific enough to fail.
+        See `docs/development/WORKFLOW.md` sections 10 and 11.
+
+  - type: input
+    id: owner
+    attributes:
+      label: Owner
+      description: The one name responsible. Others may comment.
+      placeholder: ggkfoxalive
+    validations:
+      required: true
+
+  - type: dropdown
+    id: role
+    attributes:
+      label: Role
+      options:
+        - Research
+        - Strategy
+        - Development
+        - Backtest
+        - Risk
+    validations:
+      required: true
+
+  - type: input
+    id: deliverable
+    attributes:
+      label: Deliverable (path)
+      placeholder: src/data/candles.py, or docs/strategies/specs/sma-cross.md
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Issues or decisions this needs first. Write "none" if none.
+      placeholder: "#12, DECISIONS.md entry 2026-12-07"
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: |
+        Specific enough to fail. For an indicator: reference values, tolerance, and the bars it must not see.
+        "Tests pass and interface documented" is too weak.
+      placeholder: |
+        - SMA(3) on [1,2,3,4,5] returns [nan,nan,2,3,4] within 1e-12
+        - Value at bar t uses only bars <= t (test with a shifted future bar)
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety
+      options:
+        - label: This issue does not add an order path, a live key, or a live endpoint. If it does, a named person authorizes that step in writing below (section 8).
+          required: true
+        - label: This issue does not touch `src/execution/`, `src/risk/`, or `docs/risk/RULES.md`. If it does, label it `review: execution` or `review: risk`.
+          required: false

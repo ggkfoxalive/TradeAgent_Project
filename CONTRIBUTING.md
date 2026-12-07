@@ -29,6 +29,10 @@ Review against the issue's acceptance criteria, not against how big the diff is.
 
 Only the person named in section 9 of `docs/development/WORKFLOW.md` merges to `main`. The author of a change under `src/execution/` or `src/risk/` does not merge it.
 
+`main` is protected on GitHub: pull requests only, no force-push, no deletion, and this applies to admins too.
+
+Issues use the Task form (owner, role, deliverable path, dependencies, acceptance criteria). Status is a label: `status: ready`, `status: in progress`, `status: blocked`. Changes to protected paths get `review: execution` or `review: risk`.
+
 Never force-push `main`. Do not force-push a branch someone else has checked out without their agreement. On a conflict, the person merging asks which line stands; never leave both.
 
 ## Secrets
