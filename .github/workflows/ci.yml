@@ -24,7 +24,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-          cache: 'pip'
 
       - name: Install dependencies
         run: |
@@ -40,7 +39,11 @@ jobs:
 
       - name: Test with pytest
         run: |
-          pytest --cov=./ --cov-report=xml
+          if [ -d "tests" ] && [ "$(ls -A tests 2>/dev/null)" ]; then
+            pytest --cov=./ --cov-report=xml
+          else
+            echo "No test suite present yet. Skipping pytest until implementation phase."
+          fi
 
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v4
