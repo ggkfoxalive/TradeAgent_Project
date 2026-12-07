@@ -73,3 +73,35 @@ A meeting note or pull request may say a decision was made; it links the entry h
 **Rejected:** restricting decision approvals solely to one hardcoded individual name.
 
 **Why:** enables collaborative repository governance and multi-contributor project scaling while maintaining strict git-based attribution and branch protection rules.
+
+## 2026-12-07 — PROPOSED: First market is BTC/USDT spot
+
+**Decided:** The first instrument is the BTC/USDT spot pair. One series. No strategy is chosen.
+
+**Rejected:** a BTC perpetual as the first instrument; a basket of crypto spot pairs; stocks or ETFs.
+
+**Why:** a perpetual adds a funding leg the backtest must model, and no report exists yet. A basket is a universe decision. Stocks and ETFs add a calendar and a different vendor before any reader exists. Reverse this if the instrument to study is a perpetual, or if the first question is a stock or ETF.
+
+## 2026-12-07 — PROPOSED: Historical candles from the spot venue, facts still open
+
+**Decided:** Prefer the public historical candles of the venue where BTC/USDT spot trades (Binance spot candles), stored outside git, if and only if the earliest date, the API-key requirement, the rate limit, and the terms on storing or redistributing are linked before this entry is accepted.
+
+**Rejected:** CoinGecko coin OHLC as the first candle source; opening a paid-vendor account in this step; treating Hyperliquid as the source without a linked page for this spot pair.
+
+**Why:** the CoinGecko SDK reference retrieved on 2026-12-07 documents `/coins/{id}/ohlc` at `daily` or `hourly` only, with a payload of timestamp, open, high, low, close, and no 5-minute interval. That does not cover the timeframe options. Hyperliquid and a paid vendor were not assessed. The Binance row is not yet linked. Do not accept this entry, and do not request an API key, until those four links exist. If the terms forbid storing the candles, this proposal fails and must be rewritten.
+
+## 2026-12-07 — PROPOSED: First timeframe is 1 hour, with 5 minutes recorded as an option
+
+**Decided:** The first candle timeframe is 1 hour. Clock-bar counts for 1,095 days (3 × 365), 24 hours a day, are part of the proposal: 5m 315,360; 15m 105,120; 1h 26,280; 4h 6,570; 1d 1,095. These counts are arithmetic, not a vendor inventory.
+
+**Rejected:** starting at 5 minutes, 15 minutes, 4 hours, or 1 day.
+
+**Why:** 5 minutes is about twelve times the 1-hour count, and 15 minutes is four times, before a reader exists. Coarser bars can be aggregated from 1 hour later. Switch the first timeframe to 5 minutes if the first question is execution finer than 15 minutes, and to 15 minutes if the question is intraday but not finer than that. The round-trip fee percentage for BTC/USDT spot is not in this entry. The fee schedule was not fetched. Do not accept this entry until that percentage is stated with a link. Funding is not part of the percentage, because the proposed instrument is spot.
+
+## 2026-12-07 — PROPOSED: Language is Python 3.12 with uv, pytest, and ruff
+
+**Decided:** The later code will be Python 3.12, installed and locked with uv, tested with pytest, and linted with ruff. No dependency, lockfile, or command is added in the proposal pull request. The pull request that adds the first code also adds the commands to `AGENTS.md`.
+
+**Rejected:** pip and venv as the default; TypeScript/Node as the first language; adding an exchange client or a key as part of this choice.
+
+**Why:** one language for the reader, the tests, and the reports, with a lockfile. pip remains the fallback if uv cannot be installed. TypeScript only if the first real code is already TypeScript. This entry does not authorize a network path to an exchange.
