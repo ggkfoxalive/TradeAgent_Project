@@ -134,7 +134,7 @@ Do not paste this policy into `AGENTS.md`. A long instruction file gets skipped.
 `main` is the version other people trust.
 
 - Work on a branch. Do not commit to `main`.
-- One named person may merge to `main`: the name in section 9. Nobody merges on a guess, including the author of the pull request.
+- An approved repository user / maintainer with merge rights may merge to `main`. Nobody merges on a guess, including the author of the pull request.
 - Open a pull request with a description of what changed and why. The author of a change under `src/execution/` or `src/risk/` does not merge it.
 - Do not force-push `main`. Do not force-push a branch someone else has checked out, unless those people have agreed to that exact push.
 - If the remote rejects the push, pull and reconcile. Do not force it.
@@ -187,7 +187,7 @@ This section is not permission to start trading work. It is the constraint on th
 
 An agent may read, summarize, propose, and implement an Approved issue inside the rules already written.
 
-A person decides, and the decision is an entry in `DECISIONS.md`, before any of these:
+An approved repository user / maintainer decides, and the decision is an entry in `DECISIONS.md`, before any of these:
 
 - merging to `main`
 - a live order, a live key, or a shared trading account

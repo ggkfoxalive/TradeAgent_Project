@@ -65,3 +65,11 @@ A meeting note or pull request may say a decision was made; it links the entry h
 **Rejected:** separate templates per role; GitHub Projects as a second task list.
 
 **Why:** section 11 requires those fields on every shared issue; status lives on the issue as a label.
+
+## 2026-12-07 — Decentralized approval of decisions for approved git users
+
+**Decided:** approvals and decisions in `DECISIONS.md` and related project policies can be performed by any user approved/authorized in the git repository (maintainers/contributors with write and merge access), rather than restricted to a single individual.
+
+**Rejected:** restricting decision approvals solely to one hardcoded individual name.
+
+**Why:** enables collaborative repository governance and multi-contributor project scaling while maintaining strict git-based attribution and branch protection rules.
