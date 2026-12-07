@@ -1,4 +1,4 @@
-Status: Draft
+Status: Approved
 Updated: 2026-12-07
 Owner: unassigned
 

@@ -1,6 +1,6 @@
 # Research Note: Time-Series Momentum and Trend-Following Strategies
 
-**Status:** Draft / Research Phase  
+**Status:** Approved / Research Phase  
 **Author:** TradeAgent Research  
 **Date:** 2026-12-07  
 **Scope:** Systematic trend-following / time-series momentum (TSM) architecture for liquid crypto and digital asset universes.
