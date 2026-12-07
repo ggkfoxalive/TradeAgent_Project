@@ -56,20 +56,20 @@ The recommended market is BTC/USDT spot. The source has to be able to supply can
 
 Four facts are required for every option before this proposal can pass the issue: earliest available date for BTC/USDT at the chosen timeframe, whether an API key is needed for historical candles, the rate limit, and the terms-of-use restriction on storing or redistributing the data. Each fact needs a link. The table says **not sourced** where that link was not fetched. Do not treat a blank as permission.
 
-### Binance public spot candles — recommended, facts not yet linked
+### Binance public spot candles — recommended
 
-This is the candle printed by a venue where BTC/USDT spot trades. A later fee model can point at that same venue's fee schedule. The series a backtest needs is open, high, low, close, and volume at one timeframe, not an index averaged across venues.
+This is the candle printed by the venue where BTC/USDT spot trades. The series a backtest needs is open, high, low, close, and volume at one timeframe, not an index averaged across venues. The figures below are the notes supplied on 2026-12-07. This session did not re-open the pages.
 
 | Fact | Status |
 | --- | --- |
-| Earliest date for BTC/USDT at 1h, and at 5m | not sourced |
-| API key required for historical candles | not sourced |
-| Rate limit | not sourced |
-| Terms on storing or redistributing | not sourced |
-| Cost | not sourced |
+| Earliest date for BTC/USDT at 1h, and at 5m | 2017-07-14 for both intervals, from the start of the venue archive. [Binance Vision](https://data.binance.vision/) |
+| API key required for historical candles | No. `GET /api/v3/klines` is documented as security type `NONE`. [Spot API docs](https://binance-docs.github.io/apidocs/spot/en/) |
+| Rate limit | Request weight 2 for that kline call. IP limit 6,000 request weight per minute. [Spot API docs](https://binance-docs.github.io/apidocs/spot/en/) |
+| Terms on storing or redistributing | Private study and storage of the historical candles is recorded as allowed. Commercial redistribution, unlicensed public redistribution, or offering the raw candles as a service to others is recorded as not allowed. [Binance Vision](https://data.binance.vision/) |
+| Cost of the candle request | No key and no fee on the public kline call. The trading fee is in section 3. |
 | Gaps | not measured; no sample was downloaded |
 
-The recommendation stands only if those four facts, once linked, allow a private study to store the candles outside git. If the terms forbid that, or if an API key is required and this task still forbids requesting one, this option fails and the next sourced option has to be reconsidered. Do not create an account or request a key to finish the row.
+Store the candles outside git. Do not request an API key for this row. If a later read of the linked terms forbids storing the candles for a private study, this option fails and must be rewritten.
 
 ### CoinGecko — rejected as the first candle source
 
@@ -141,7 +141,7 @@ Small enough to see more than one bar per day, large enough that the first reade
 
 For the recommended market, BTC/USDT spot, a round trip is one entry and one exit. The percentage the issue asks for is the venue's trading fee on the way in plus the venue's trading fee on the way out, as a percentage of notional. The conservative reading is taker plus taker, until a later decision says otherwise. Funding is not added, because the recommended instrument is spot.
 
-That percentage is **not stated**. The fee schedule was not fetched. Filling a number from memory would fail the source rule. Do not merge this proposal while the cell is empty.
+For the standard spot tier, without a BNB reduction, the supplied schedule is 0.100% maker and 0.100% taker. Taker plus taker is 0.200% of notional. Funding is not included. Source: [Binance spot fee schedule](https://www.binance.com/en/fee/tradingFee), supplied 2026-12-07. This session did not re-open that page. A later decision can replace taker plus taker with another pair of rates from that same schedule.
 
 ### What would change the recommendation
 
@@ -191,18 +191,20 @@ Claims above that are arithmetic use the formula in section 3. They have no exte
 | CoinGecko `/coins/{id}/ohlc` intervals are `daily` and `hourly` only. Payload documented as `[timestamp, open, high, low, close]`. | Connected CoinGecko SDK reference for `client.coins.ohlc.get` and `client.coins.ohlc.getRange`. Public docs URL was not fetched. | 2026-12-07 |
 | CoinGecko `/coins/{id}/market_chart` intervals include `5m`. Payload is prices, market caps, and volumes, not OHLC. | Same SDK reference, `client.coins.marketChart.get`. | 2026-12-07 |
 | CoinGecko on-chain OHLCV minute aggregates include 5 and 15. Documented limit maximum is 1000. | Same SDK reference, `client.onchain.networks.pools.ohlcv.getTimeframe` and the token method. | 2026-12-07 |
-| Binance earliest date, key requirement, rate limit, terms, fee schedule | not sourced | — |
+| BTCUSDT spot candles at 1h and 5m start on 2017-07-14. | [Binance Vision](https://data.binance.vision/), supplied notes. Page not re-opened in this session. | 2026-12-07 |
+| `GET /api/v3/klines` needs no API key (security type `NONE`). Request weight 2. IP limit 6,000 request weight per minute. | [Spot API docs](https://binance-docs.github.io/apidocs/spot/en/), supplied notes. Page not re-opened in this session. | 2026-12-07 |
+| Private study may store the candles. Commercial or unlicensed redistribution may not. | [Binance Vision](https://data.binance.vision/), supplied notes. Page not re-opened in this session. | 2026-12-07 |
+| Standard spot tier, no BNB reduction: maker 0.100%, taker 0.100%. Round trip, taker plus taker, is 0.200% of notional. | [Binance spot fee schedule](https://www.binance.com/en/fee/tradingFee), supplied notes. Page not re-opened in this session. | 2026-12-07 |
 | Hyperliquid earliest date, key requirement, rate limit, terms | not sourced | — |
 | Paid-vendor cost, history, terms | not sourced | — |
-| Round-trip fee percentage for BTC/USDT spot | not sourced | — |
 
 ## Acceptance, as of this draft
 
 Not ready to merge.
 
 - Each of the four questions has options, a recommendation, and a reason. Yes.
-- Each data-source option states earliest date, API key, rate limit, and terms, each with a link. No. Binance, Hyperliquid, and the paid vendor are unmarked. CoinGecko is only partly marked, and the terms link is missing.
-- Timeframe section states the three-year bar count. Yes, including 5 minutes. Round-trip fee as a percentage. No. The cell is intentionally empty.
+- The recommended data source states earliest date, API key, rate limit, and terms, each with a link. Yes, from notes supplied on 2026-12-07. Hyperliquid and the paid vendor stay unused and unsourced. CoinGecko remains only partly marked.
+- Timeframe section states the three-year bar count. Yes, including 5 minutes. Round-trip fee as a percentage. Yes: 0.200% of notional, taker plus taker, standard spot tier, no BNB reduction.
 - Diff would touch only this file and `docs/architecture/DECISIONS.md`. The four entries are appended at the bottom of that log and still say PROPOSED. Approved entries above them are unchanged.
 - No key, `.env` value, account name, or wallet address. Yes.
 - No result figure. Yes.

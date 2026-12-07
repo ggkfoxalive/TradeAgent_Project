@@ -82,13 +82,13 @@ A meeting note or pull request may say a decision was made; it links the entry h
 
 **Why:** a perpetual adds a funding leg the backtest must model, and no report exists yet. A basket is a universe decision. Stocks and ETFs add a calendar and a different vendor before any reader exists. Reverse this if the instrument to study is a perpetual, or if the first question is a stock or ETF.
 
-## 2026-12-07 — PROPOSED: Historical candles from the spot venue, facts still open
+## 2026-12-07 — PROPOSED: Historical candles from Binance spot
 
-**Decided:** Prefer the public historical candles of the venue where BTC/USDT spot trades (Binance spot candles), stored outside git, if and only if the earliest date, the API-key requirement, the rate limit, and the terms on storing or redistributing are linked before this entry is accepted.
+**Decided:** Use public Binance spot candles for BTCUSDT, stored outside git. Notes supplied on 2026-12-07: both 1h and 5m history start on 2017-07-14 ([Binance Vision](https://data.binance.vision/)); `GET /api/v3/klines` needs no API key and has request weight 2, with an IP limit of 6,000 request weight per minute ([Spot API docs](https://binance-docs.github.io/apidocs/spot/en/)); a private study may store the candles, and commercial or unlicensed redistribution may not ([Binance Vision](https://data.binance.vision/)). Those pages were not re-opened in the editing session. Do not request an API key for this row.
 
 **Rejected:** CoinGecko coin OHLC as the first candle source; opening a paid-vendor account in this step; treating Hyperliquid as the source without a linked page for this spot pair.
 
-**Why:** the CoinGecko SDK reference retrieved on 2026-12-07 documents `/coins/{id}/ohlc` at `daily` or `hourly` only, with a payload of timestamp, open, high, low, close, and no 5-minute interval. That does not cover the timeframe options. Hyperliquid and a paid vendor were not assessed. The Binance row is not yet linked. Do not accept this entry, and do not request an API key, until those four links exist. If the terms forbid storing the candles, this proposal fails and must be rewritten.
+**Why:** the CoinGecko SDK reference retrieved on 2026-12-07 documents `/coins/{id}/ohlc` at `daily` or `hourly` only, with a payload of timestamp, open, high, low, close, and no 5-minute interval. That does not cover the timeframe options. Hyperliquid and a paid vendor were not assessed. If a later read of the linked terms forbids storing the candles, this proposal fails and must be rewritten.
 
 ## 2026-12-07 — PROPOSED: First timeframe is 1 hour, with 5 minutes recorded as an option
 
@@ -96,7 +96,7 @@ A meeting note or pull request may say a decision was made; it links the entry h
 
 **Rejected:** starting at 5 minutes, 15 minutes, 4 hours, or 1 day.
 
-**Why:** 5 minutes is about twelve times the 1-hour count, and 15 minutes is four times, before a reader exists. Coarser bars can be aggregated from 1 hour later. Switch the first timeframe to 5 minutes if the first question is execution finer than 15 minutes, and to 15 minutes if the question is intraday but not finer than that. The round-trip fee percentage for BTC/USDT spot is not in this entry. The fee schedule was not fetched. Do not accept this entry until that percentage is stated with a link. Funding is not part of the percentage, because the proposed instrument is spot.
+**Why:** 5 minutes is about twelve times the 1-hour count, and 15 minutes is four times, before a reader exists. Coarser bars can be aggregated from 1 hour later. Switch the first timeframe to 5 minutes if the first question is execution finer than 15 minutes, and to 15 minutes if the question is intraday but not finer than that. For BTCUSDT spot, the supplied standard tier without a BNB reduction is 0.100% maker and 0.100% taker, so taker plus taker is 0.200% of notional ([fee schedule](https://www.binance.com/en/fee/tradingFee), supplied 2026-12-07, page not re-opened in the editing session). Funding is not part of the percentage, because the proposed instrument is spot.
 
 ## 2026-12-07 — PROPOSED: Language is Python 3.12 with uv, pytest, and ruff
 
