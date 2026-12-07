@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>So arbeitet die Gruppe</title>
+<style>
+  :root {
+    color-scheme: light;
+    --mist: #e4eef0;
+    --ink: #14241f;
+    --rail: #0c6b62;
+    --branch: #d4652a;
+    --paper: #f6faf8;
+    --forbid: #8d2e2a;
+    --quiet: #4d635c;
+    --line: #c5d5d2;
+    --night: #12211e;
+    --chalk: #d7efe6;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--mist);
+    color: var(--ink);
+    font-family: Georgia, "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  button, .mono, .station, .cmd, h1, h2, .step-no {
+    font-family: Bahnschrift, "Segoe UI", sans-serif;
+  }
+  a { color: var(--rail); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 28px 22px 80px; }
+  h1 {
+    font-weight: 600;
+    font-size: clamp(40px, 6vw, 64px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin: 8px 0 12px;
+  }
+  h2 {
+    font-weight: 600;
+    font-size: 28px;
+    letter-spacing: -0.02em;
+    margin: 0 0 10px;
+  }
+  p { max-width: 62ch; }
+  .lede { font-size: 20px; max-width: 58ch; }
+  .quiet { color: var(--quiet); }
+
+  .map-panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 16px 12px 8px;
+    margin: 28px 0 8px;
+  }
+  .map-panel svg { width: 100%; height: auto; display: block; }
+  .map-caption { font-family: Bahnschrift, "Segoe UI", sans-serif; font-size: 14px; color: var(--quiet); margin: 4px 8px 10px; }
+
+  .places {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 0.7fr;
+    gap: 0;
+    margin: 36px 0 48px;
+    border-top: 3px solid var(--ink);
+  }
+  .place { padding: 18px 18px 8px 0; }
+  .place + .place { border-left: 1px solid var(--line); padding-left: 18px; }
+  .place strong { font-family: Bahnschrift, "Segoe UI", sans-serif; font-size: 20px; display: block; margin-bottom: 6px; }
+  .place ul { margin: 8px 0 0; padding-left: 18px; }
+  .place li { margin: 4px 0; }
+
+  .steps { display: grid; grid-template-columns: 220px 1fr; gap: 22px; align-items: start; }
+  .step-list { display: flex; flex-direction: column; gap: 6px; position: sticky; top: 12px; }
+  .step-btn {
+    text-align: left;
+    background: transparent;
+    border: 0;
+    border-left: 3px solid var(--line);
+    color: var(--ink);
+    padding: 8px 10px;
+    cursor: pointer;
+    font-size: 15px;
+  }
+  .step-btn:hover { border-left-color: var(--branch); }
+  .step-btn[aria-current="true"] { border-left-color: var(--branch); background: #fff; }
+  .step-btn:focus-visible { outline: 2px solid var(--branch); outline-offset: 2px; }
+  .step-no { color: var(--branch); margin-right: 8px; }
+
+  .detail {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    min-height: 280px;
+    padding: 22px 22px 18px;
+  }
+  .detail h2 { margin-top: 0; }
+  .cmd {
+    background: var(--night);
+    color: var(--chalk);
+    padding: 14px 16px;
+    margin: 14px 0;
+    overflow-x: auto;
+    font-size: 15px;
+    line-height: 1.55;
+    white-space: pre;
+  }
+  .why { margin-top: 0; }
+
+  .gate {
+    margin-top: 56px;
+    background: var(--night);
+    color: #f3f7f5;
+    padding: 28px 26px 18px;
+  }
+  .gate h2 { color: #fff; }
+  .gate p { color: #d5e4df; }
+  .never {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 28px;
+  }
+  .never div {
+    border-top: 1px solid #2c463f;
+    padding: 12px 0;
+  }
+  .never strong { color: #f0b4a4; font-family: Bahnschrift, "Segoe UI", sans-serif; font-weight: 600; }
+  .never span { display: block; color: #d5e4df; font-size: 16px; }
+
+  .fix { margin-top: 42px; }
+  .fix-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 16px;
+    border-top: 1px solid var(--line);
+    padding: 14px 0;
+  }
+  .fix-row strong { font-family: Bahnschrift, "Segoe UI", sans-serif; }
+
+  footer { margin-top: 36px; color: var(--quiet); font-size: 15px; max-width: 62ch; }
+
+  @media (max-width: 760px) {
+    .places, .steps, .never, .fix-row { grid-template-columns: 1fr; }
+    .place + .place { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+    .step-list { position: static; flex-direction: row; overflow-x: auto; }
+    .step-btn { border-left: 0; border-bottom: 3px solid var(--line); white-space: nowrap; }
+    .step-btn[aria-current="true"] { border-bottom-color: var(--branch); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="quiet" style="font-family: Bahnschrift, 'Segoe UI', sans-serif; margin-bottom: 0;">Für die Gruppe, bevor der erste Feature-Code entsteht</p>
+  <h1>Eine Linie,<br>der alle vertrauen.</h1>
+  <p class="lede">Der Code hat eine aktuelle Version. Die heißt <b>main</b>. Deine Änderung ist ein Abzweig. Erst wenn eine Person den Abzweig geprüft hat, kommt er auf die Linie. Google Drive liegt neben dem Gleis. Dort liegen Protokolle, nicht der Code.</p>
+
+  <div class="map-panel" id="map">
+    <svg viewBox="0 0 920 250" role="img" aria-label="Schienenplan: main als durchgehende Linie, ein Abzweig für die eigene Arbeit, Merge zurück auf main">
+      <text x="8" y="28" fill="#4d635c" font-size="14" font-family="Bahnschrift, Segoe UI, sans-serif">main, die Linie</text>
+      <text x="8" y="118" fill="#d4652a" font-size="14" font-family="Bahnschrift, Segoe UI, sans-serif">dein Abzweig</text>
+      <line x1="40" y1="58" x2="880" y2="58" stroke="#0c6b62" stroke-width="7" stroke-linecap="round"/>
+      <path d="M250 58 C 280 58, 290 150, 340 150 L 620 150 C 680 150, 700 58, 740 58" fill="none" stroke="#d4652a" stroke-width="7" stroke-linecap="round"/>
+      <g id="dots" fill="#14241f">
+        <circle cx="120" cy="58" r="8"/>
+        <circle cx="250" cy="58" r="8"/>
+        <circle cx="740" cy="58" r="8"/>
+        <circle cx="860" cy="58" r="8"/>
+        <circle cx="400" cy="150" r="8" fill="#d4652a"/>
+        <circle cx="520" cy="150" r="8" fill="#d4652a"/>
+        <circle cx="620" cy="150" r="8" fill="#d4652a"/>
+      </g>
+      <g font-family="Bahnschrift, Segoe UI, sans-serif" font-size="13" fill="#14241f">
+        <text x="96" y="44">klon</text>
+        <text x="228" y="44">holen</text>
+        <text x="712" y="44">prüfen</text>
+        <text x="832" y="44">main</text>
+        <text x="368" y="174">ändern</text>
+        <text x="488" y="174">commit</text>
+        <text x="592" y="174">push</text>
+      </g>
+    </svg>
+    <p class="map-caption">Orange ist nur deine Arbeit. Grün ist das, was die anderen als aktuell betrachten. Der orange Bogen kommt erst nach der Prüfung zurück auf die Linie.</p>
+  </div>
+
+  <section class="places" aria-label="Drei Orte">
+    <div class="place">
+      <strong>GitHub, der Code</strong>
+      <p>Hier liegt die Wahrheit für Dateien, die das Programm sind. README, .gitignore, später der Code. Jede Änderung hat einen Satz und einen Namen.</p>
+    </div>
+    <div class="place">
+      <strong>Drive, die Dokumente</strong>
+      <p>Protokoll, Brainstorming, Screenshots, Pflichtenheft. Wer Code hier ablegt, arbeitet an einer Kopie, die Git nicht kennt.</p>
+    </div>
+    <div class="place">
+      <strong>Chat</strong>
+      <p>Kurz fragen. Eine Entscheidung wandert danach ins Protokoll, nicht nur in den Chat.</p>
+    </div>
+  </section>
+
+  <h2>Der Arbeitstag an der Linie</h2>
+  <p>Klick einen Schritt. Rechts steht der Befehl und was er wirklich tut. Alles in PowerShell, im Ordner des neuen Repos. Nicht im alten Bot.</p>
+
+  <div class="steps">
+    <div class="step-list" role="tablist" aria-label="Schritte">
+      <button class="step-btn" data-step="0" aria-current="true"><span class="step-no">1</span>Einmal holen</button>
+      <button class="step-btn" data-step="1"><span class="step-no">2</span>Abzweig</button>
+      <button class="step-btn" data-step="2"><span class="step-no">3</span>Nur deine Dateien</button>
+      <button class="step-btn" data-step="3"><span class="step-no">4</span>Satz dazu</button>
+      <button class="step-btn" data-step="4"><span class="step-no">5</span>Hochladen</button>
+      <button class="step-btn" data-step="5"><span class="step-no">6</span>Bitte prüfen</button>
+      <button class="step-btn" data-step="6"><span class="step-no">7</span>Zurück auf die Linie</button>
+    </div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+  </div>
+
+  <section class="gate">
+    <h2>Das steigt nicht ein.</h2>
+    <p>Diese Dinge gehören nicht ins Repo, nicht in den Chat, nicht ins Drive-Doc.</p>
+    <div class="never">
+      <div><strong>.env und API-Keys</strong><span>Nur .env.example, ohne echte Werte. Jede Person hat die eigene .env lokal.</span></div>
+      <div><strong>Seed, Private Key, Wallet</strong><span>Kommt in diesem Projekt nicht vor. Auch nicht „nur zum Test“.</span></div>
+      <div><strong>.venv, var/, Logs</strong><span>Das ist Müll deines Rechners. .gitignore hält ihn draußen.</span></div>
+      <div><strong>Direkt auf main schreiben</strong><span>main ist die Linie. Änderungen laufen über einen Abzweig.</span></div>
+      <div><strong>git push --force</strong><span>Überschreibt die Geschichte der anderen. Nicht benutzen.</span></div>
+      <div><strong>Code nach Drive kopieren</strong><span>Drive ist nicht die aktuelle Version. GitHub ist es.</span></div>
+    </div>
+  </section>
+
+  <section class="fix">
+    <h2>Wenn Git meckert</h2>
+    <div class="fix-row">
+      <strong>rejected / fetch first</strong>
+      <span>Jemand war vor dir auf dem Abzweig oder auf main. Erst <span class="mono">git pull</span>, dann nochmal push. Nicht force.</span>
+    </div>
+    <div class="fix-row">
+      <strong>Konflikt</strong>
+      <span>Dieselbe Zeile wurde zweimal geändert. Nicht raten und nicht beide Versionen stehen lassen. Die Person, die merged, fragt im Chat, welche Zeile gilt.</span>
+    </div>
+    <div class="fix-row">
+      <strong>nothing to commit</strong>
+      <span>Die Datei ist nicht gespeichert, oder du bist im falschen Ordner. <span class="mono">git status</span> zeigt, wo du bist.</span>
+    </div>
+    <div class="fix-row">
+      <strong>Git will Name und Mail</strong>
+      <span>Einmalig: <span class="mono">git config --global user.name "Dein Name"</span> und <span class="mono">git config --global user.email "deine@mail"</span>. Das ist keine Börsen-Anmeldung.</span>
+    </div>
+    <div class="fix-row">
+      <strong>Anmeldung beim push</strong>
+      <span>GitHub fragt nach deinem Konto. Das ist der Zugang zum Repo, nicht ein API-Key einer Börse.</span>
+    </div>
+  </section>
+
+  <footer>
+    Eine Person darf main mergen. Alle anderen öffnen einen Pull Request. Phase 1 hat noch keinen Strategie-Code. Kein Gewinnversprechen, keine Live-Order, kein gemeinsames Handelskonto.
+  </footer>
+</div>
+<script>
+const steps = [
+  {
+    title: "Einmal die Linie holen",
+    cmd: "cd C:\\Users\\user\\neuer-bot\ngit clone https://github.com/DEIN-ACCOUNT/neuer-bot.git\ncd neuer-bot\ngit pull",
+    why: "clone machst du einmal. Danach reicht pull. Du holst die Linie, bevor du etwas änderst. Sonst baust du auf einer alten Kopie."
+  },
+  {
+    title: "Eigenen Abzweig aufmachen",
+    cmd: "git checkout -b doc/readme-start",
+    why: "Der Name sagt, worum es geht. Klein, mit Schrägstrich, ohne Leerzeichen. Du arbeitest hier. main bleibt unberührt, bis jemand prüft."
+  },
+  {
+    title: "Nur die Dateien, die du meinst",
+    cmd: "git status\ngit add README.md .gitignore",
+    why: "status zeigt, was geändert ist, bevor du etwas festmachst. add nimmt nur die genannten Dateien. Nicht git add . solange du unsicher bist. Steht dort .env, stopp."
+  },
+  {
+    title: "Einen Satz, keine Lebensgeschichte",
+    cmd: "git commit -m \"README: noch nichts zu starten\"",
+    why: "Ein Commit ist ein Schnappschuss mit einem Satz. Der Satz sagt was und warum. Nicht „update“, nicht „fix“."
+  },
+  {
+    title: "Den Abzweig hochladen",
+    cmd: "git push -u origin doc/readme-start",
+    why: "Erst jetzt sehen die anderen deinen Abzweig. -u brauchst du beim ersten Push dieses Abzweigs. Danach reicht git push."
+  },
+  {
+    title: "Um Prüfung bitten",
+    cmd: "Auf GitHub: Compare & pull request\nTitel: README: noch nichts zu starten\nEine Person merged.",
+    why: "Ein Pull Request ist die Bitte: schau drauf, dann auf die Linie. Nicht selbst auf main mergen, wenn du nicht die eine Person bist. Kein Strategie-Code in diesem Request."
+  },
+  {
+    title: "Zurück auf die Linie",
+    cmd: "git checkout main\ngit pull",
+    why: "Nach dem Merge ist main weiter. Du holst sie wieder, bevor der nächste Abzweig beginnt. Den alten Abzweig kannst du danach löschen. Die Linie behält den Commit."
+  }
+];
+
+const detail = document.getElementById("detail");
+const buttons = [...document.querySelectorAll(".step-btn")];
+
+function show(i) {
+  const s = steps[i];
+  buttons.forEach((b, n) => b.setAttribute("aria-current", n === i ? "true" : "false"));
+  detail.innerHTML =
+    "<h2>" + s.title + "</h2>" +
+    "<div class=\"cmd\"></div>" +
+    "<p class=\"why\"></p>";
+  detail.querySelector(".cmd").textContent = s.cmd;
+  detail.querySelector(".why").textContent = s.why;
+}
+
+buttons.forEach((b) => b.addEventListener("click", () => show(Number(b.dataset.step))));
+show(0);
+</script>
+</body>
+</html>
