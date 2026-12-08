@@ -1,5 +1,5 @@
 Status: Approved
-Updated: 2026-12-07
+Updated: 2026-12-08
 Owner: ggkfoxalive
 
 # Decisions
@@ -74,15 +74,19 @@ A meeting note or pull request may say a decision was made; it links the entry h
 
 **Why:** enables collaborative repository governance and multi-contributor project scaling while maintaining strict git-based attribution and branch protection rules.
 
-## 2026-12-07 — PROPOSED: First market is BTC/USDT spot
+## 2026-12-07 — First market is BTC/USDT spot; leverage and derivatives recorded as a later option
 
-**Decided:** The first instrument is the BTC/USDT spot pair. One series. No strategy is chosen.
+Accepted with a change by `ggkfoxalive` on 2026-12-08.
 
-**Rejected:** a BTC perpetual as the first instrument; a basket of crypto spot pairs; stocks or ETFs.
+**Decided:** The first instrument is the BTC/USDT spot pair. One series. No strategy is chosen. Leverage and derivatives (for example a BTC perpetual) are recorded as a separate, later option. They are not enabled by this entry. Turning them on needs its own entry in this file, a change to `docs/risk/RULES.md` reviewed under `review: risk`, and a backtest that models funding and liquidation.
 
-**Why:** a perpetual adds a funding leg the backtest must model, and no report exists yet. A basket is a universe decision. Stocks and ETFs add a calendar and a different vendor before any reader exists. Reverse this if the instrument to study is a perpetual, or if the first question is a stock or ETF.
+**Rejected:** a BTC perpetual as the first instrument; a basket of crypto spot pairs; stocks or ETFs; dropping leverage and derivatives from the roadmap entirely.
 
-## 2026-12-07 — PROPOSED: Historical candles from Binance spot
+**Why:** a perpetual adds a funding leg the backtest must model, and no report exists yet. A basket is a universe decision. Stocks and ETFs add a calendar and a different vendor before any reader exists. Keeping leverage and derivatives as a named option keeps the door open without letting code or agents treat it as approved.
+
+## 2026-12-07 — Historical candles from Binance spot
+
+Accepted by `ggkfoxalive` on 2026-12-08.
 
 **Decided:** Use public Binance spot candles for BTCUSDT, stored outside git. Notes supplied on 2026-12-07: both 1h and 5m history start on 2017-07-14 ([Binance Vision](https://data.binance.vision/)); `GET /api/v3/klines` needs no API key and has request weight 2, with an IP limit of 6,000 request weight per minute ([Spot API docs](https://binance-docs.github.io/apidocs/spot/en/)); a private study may store the candles, and commercial or unlicensed redistribution may not ([Binance Vision](https://data.binance.vision/)). Those pages were not re-opened in the editing session. Do not request an API key for this row.
 
@@ -90,7 +94,9 @@ A meeting note or pull request may say a decision was made; it links the entry h
 
 **Why:** the CoinGecko SDK reference retrieved on 2026-12-07 documents `/coins/{id}/ohlc` at `daily` or `hourly` only, with a payload of timestamp, open, high, low, close, and no 5-minute interval. That does not cover the timeframe options. Hyperliquid and a paid vendor were not assessed. If a later read of the linked terms forbids storing the candles, this proposal fails and must be rewritten.
 
-## 2026-12-07 — PROPOSED: First timeframe is 1 hour, with 5 minutes recorded as an option
+## 2026-12-07 — First timeframe is 1 hour, with 5 minutes recorded as an option
+
+Accepted by `ggkfoxalive` on 2026-12-08.
 
 **Decided:** The first candle timeframe is 1 hour. Clock-bar counts for 1,095 days (3 × 365), 24 hours a day, are part of the proposal: 5m 315,360; 15m 105,120; 1h 26,280; 4h 6,570; 1d 1,095. These counts are arithmetic, not a vendor inventory.
 
@@ -98,7 +104,9 @@ A meeting note or pull request may say a decision was made; it links the entry h
 
 **Why:** 5 minutes is about twelve times the 1-hour count, and 15 minutes is four times, before a reader exists. Coarser bars can be aggregated from 1 hour later. Switch the first timeframe to 5 minutes if the first question is execution finer than 15 minutes, and to 15 minutes if the question is intraday but not finer than that. For BTCUSDT spot, the supplied standard tier without a BNB reduction is 0.100% maker and 0.100% taker, so taker plus taker is 0.200% of notional ([fee schedule](https://www.binance.com/en/fee/tradingFee), supplied 2026-12-07, page not re-opened in the editing session). Funding is not part of the percentage, because the proposed instrument is spot.
 
-## 2026-12-07 — PROPOSED: Language is Python 3.12 with uv, pytest, and ruff
+## 2026-12-07 — Language is Python 3.12 with uv, pytest, and ruff
+
+Accepted by `ggkfoxalive` on 2026-12-08.
 
 **Decided:** The later code will be Python 3.12, installed and locked with uv, tested with pytest, and linted with ruff. No dependency, lockfile, or command is added in the proposal pull request. The pull request that adds the first code also adds the commands to `AGENTS.md`.
 
