@@ -8,7 +8,7 @@ Read this first. The full policy is `docs/development/WORKFLOW.md`; do not copy 
 
 ## Install, run, test
 
-No code yet. When the first code lands, its pull request adds the commands here.
+- Code style and linting: formatted and checked with Ruff (`py -m ruff format .` and `py -m ruff check --fix .`). Agents must ensure all generated Python code conforms to these Ruff standards.
 
 ## Before you change anything
 
@@ -24,6 +24,14 @@ No code yet. When the first code lands, its pull request adds the commands here.
 
 - add a secret, a key, or a `.env` value (names only go in `.env.example`)
 - add a file, dependency, or flag that can send an order or reach an exchange
+
+## Agent pairing & response standards
+
+When pairing on code, agents must:
+- Provide a clear architectural breakdown of what was coded.
+- Explain how individual components integrate into the final software architecture.
+- Explicitly highlight critical safety, security, and risk constraints.
+- Report transparently on project health (what is going well vs. areas requiring care).
 
 ## Git
 

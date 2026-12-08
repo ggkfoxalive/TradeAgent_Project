@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trade-agent"
+version = "0.1.0"
+description = "Quantitative Trading Strategy and Simulation Framework"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26.0",
+    "pandas>=2.0.0",
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "ruff>=0.2.0",
+    "pip-audit>=2.6.0",
+    "bandit>=1.7.0",
+]
+
+[tool.setuptools.packages.find]
+# Code imports as `from src.<module> import ...`, so `src` itself is the package.
+where = ["."]
+include = ["src*"]
+namespaces = true
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "I",   # isort (import sorting)
+    "W",   # pycodestyle warnings
+    "UP",  # pyupgrade
+]
+# E501: `ruff format` already wraps code at 88; long comments/docstrings are allowed.
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-ra -q"
+# Lets plain `pytest` (as used in CI) import `src` from the repository root.
+pythonpath = ["."]
+testpaths = [
+    "tests",
+]
