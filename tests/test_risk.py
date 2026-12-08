@@ -32,10 +32,16 @@ def test_hard_halt():
 
 
 def test_daily_brake():
+    # The day starts at 10000 (the starting equity).
     rm = RiskManager(starting_equity=10000.0, daily_brake_pct=0.02)
     assert rm.can_trade() is True
-    rm.update_equity(
-        9750.0, is_new_day=True
-    )  # Day start 10000, drops to 9750 (2.5% down)
+
+    # Same day, equity drops to 9750 (2.5% down from the day start): brake on.
+    rm.update_equity(9750.0)
     assert rm.can_trade() is False
     assert rm.daily_braked is True
+
+    # Next UTC day starts at 9750: brake resets (RULES.md section 5, "that day").
+    rm.update_equity(9750.0, is_new_day=True)
+    assert rm.can_trade() is True
+    assert rm.daily_braked is False
