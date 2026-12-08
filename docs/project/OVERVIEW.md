@@ -174,7 +174,7 @@ Switch to pip and venv if `uv` is blocked on the machine. Switch to TypeScript o
 - Any result figure, curve, or illustration of a result. None of those belong here.
 - A secret, a key, an account name, or a wallet address.
 - A download of candles into the repository. Bulk data stays outside git.
-- An order path, a paper-trading flag, or a live endpoint. The policy's trading-safety section is a constraint, not a task. A Draft stop note exists at `docs/risk/STOP_PROCEDURE.md`. It is not `Status: Approved`. Approved section 8 still says the stop document does not exist. This proposal does not fill that note and does not treat it as the required document.
+- An order path, a paper-trading flag, or a live endpoint. The policy's trading-safety section is a constraint, not a task. `docs/risk/STOP_PROCEDURE.md` is Approved, but its venue table and rehearsal are still pending, so it is not yet fully activated as the required order-path stop. This proposal does not fill that note and does not treat it as the required document.
 - A strategy, a universe, a fee number, or a validation hurdle taken from `docs/research/trend_following.md` or `docs/research/backtest_harness_design.md`. The first is Draft. The second is marked "Approved for Research Architecture", which is not one of the three statuses in section 3, so it is not an instruction. Neither file is a reason to change the four recommendations here.
 - A second copy of this text under `docs/strategies/ideas/` unless the path question in the opening is resolved that way. One file.
 

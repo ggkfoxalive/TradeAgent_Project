@@ -1,12 +1,12 @@
 Status: Approved
-Updated: 2026-12-07
+Updated: 2026-12-08
 Owner: ggkfoxalive
 
 # Stop procedure
 
 How to stop any order path in this project, without relying on the agent or the code that started it.
 
-Policy section 8 requires this document to be Approved **before** any order path exists. It is not permission to build one. The exchange and the place the bot runs are not decided yet (see the open project-basics issue), so this draft is exchange-agnostic. It becomes Approved only after those decisions, the gaps in "Open questions", and a rehearsal.
+Policy section 8 requires this document to be Approved **before** any order path exists. It is not permission to build one. It was approved by `ggkfoxalive` on 2026-12-08, with the venue table in section 6 and the rehearsal in section 7 still empty. The data source is decided (Binance public candles, see `docs/architecture/DECISIONS.md`), but the trading venue and the place the bot runs are not, so this document stays exchange-agnostic. Before any order path is built, the gaps in "Open questions" must be filled and a rehearsal recorded, each in its own pull request under `review: risk`.
 
 ---
 
@@ -46,7 +46,7 @@ Any future order path must, before **every** order it sends:
 - refuse to send if its market data is stale, if the venue has rejected several orders in a row, or if an Approved limit in `docs/risk/RULES.md` would be broken;
 - on any of those, stop sending, log why, and stay stopped until a person clears it. It never resumes by itself.
 
-The exact flag, thresholds and limits are decided in `docs/risk/RULES.md` (not written yet) and in the order-path pull request, not here.
+The exact flag, thresholds and limits are decided in `docs/risk/RULES.md` and in the order-path pull request, not here.
 
 ## 5. Before a restart
 

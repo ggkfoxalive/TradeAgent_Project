@@ -1,20 +1,20 @@
 Status: Approved
-Updated: 2026-12-07
-Owner: unassigned
+Updated: 2026-12-08
+Owner: ggkfoxalive
 
-# Risk rules — proposal
+# Risk rules
 
-This file proposes paper-trading bounds. It is not an instruction until `Status: Approved`. An approved repository maintainer accepts, edits, or rejects the numbers. The author of the pull request does not merge it.
+This file sets the paper-trading bounds for this project. It was approved by `ggkfoxalive` on 2026-12-08. Any later change is a pull request that an approved repository maintainer reviews under `review: risk`. The author of the pull request does not merge it.
 
-This file does not add an order path, a live key, a testnet key, or a flag that points a simulator at a live endpoint. Policy section 8 still applies. `docs/risk/STOP_PROCEDURE.md` is Draft. Approved section 8 still says the required stop document does not exist. This file does not fill that document and does not treat it as Approved.
+This file does not add an order path, a live key, a testnet key, or a flag that points a simulator at a live endpoint. Policy section 8 still applies. `docs/risk/STOP_PROCEDURE.md` is Approved, but its open questions and rehearsal are not done yet. Approval of either document is not permission to build an order path.
 
-The four project-basics entries in `docs/architecture/DECISIONS.md` still say `PROPOSED`. This draft assumes those proposals: BTC/USDT spot, Binance public candles stored outside git, 1-hour bars first, round-trip trading fee 0.200% of notional (taker plus taker, standard spot, no BNB reduction). If a maintainer changes those entries, the numbers here are reviewed in the same change.
+The four project-basics entries in `docs/architecture/DECISIONS.md` were accepted on 2026-12-08: BTC/USDT spot first (leverage and derivatives recorded only as a later option), Binance public candles stored outside git, 1-hour bars first, Python 3.12. The numbers here assume a round-trip trading fee of 0.200% of notional (taker plus taker, standard spot, no BNB reduction). If a maintainer changes those entries, the numbers here are reviewed in the same change.
 
-No code follows from this file. Approval of a Draft is not a backlog.
+No code follows from this file by itself. Approval is not a backlog.
 
 ## How to read a number
 
-Every limit below is a proposal for a local paper account. A later Approved edit can tighten a number. Loosening a number, once this file is Approved, is a human decision in `docs/architecture/DECISIONS.md` first. An agent implementing a strategy does not edit this file.
+Every limit below applies to a local paper account. A later Approved edit can tighten a number. Loosening a number is a human decision in `docs/architecture/DECISIONS.md` first. An agent implementing a strategy does not edit this file.
 
 A missing limit is a gap, not permission to skip it.
 
@@ -28,9 +28,9 @@ The paper account starts at a fixed equity the issue names when a runner exists.
 
 ## 2. Position and instrument
 
-One open paper position at a time. One instrument: the proposed BTC/USDT spot pair. No second pair, no basket, no hedge.
+One open paper position at a time. One instrument: the BTC/USDT spot pair. No second pair, no basket, no hedge.
 
-Spot, not a perpetual. No leverage, no margin, no borrow.
+Spot, not a perpetual. No leverage, no margin, no borrow. Leverage and derivatives are a later option in `docs/architecture/DECISIONS.md`. They stay off until a separate decision entry and an Approved change to this file turn them on.
 
 Do not add to a losing position. Do not grid. Do not average down.
 
@@ -48,7 +48,7 @@ Risk per trade is 0.5% of current paper equity, measured at the stop: if the sto
 
 Notional cap: the position is never more than 10% of current paper equity. If the stop is so tight that 0.5% risk would size above that cap, cut the size to the cap, do not move the stop out.
 
-Round-trip trading fee used in the size check is 0.200% of notional, taker plus taker, until a later Approved decision names another pair of rates from the same venue schedule. Funding is not added, because the instrument is spot. Slippage is not set here. The backtest specification names slippage. Until that file exists, do not treat a paper fill as costless beyond the 0.200%.
+Round-trip trading fee used in the size check is 0.200% of notional, taker plus taker, until a later Approved decision names another pair of rates from the same venue schedule. Funding is not added, because the instrument is spot. Slippage is not set here. `docs/backtests/reports/BACKTEST_FRAMEWORK_SPEC.md` describes how slippage is modeled but does not yet name a number. Until it does, do not treat a paper fill as costless beyond the 0.200%.
 
 ## 5. Daily brake
 
@@ -60,7 +60,7 @@ If paper equity is down 10% from the starting equity of that paper account, flat
 
 An agent does not restart the paper account. An agent does not raise the 10%.
 
-This halt is inside the simulator. It is not the venue stop in `docs/risk/STOP_PROCEDURE.md`. That document remains Draft and is not this file.
+This halt is inside the simulator. It is not the venue stop in `docs/risk/STOP_PROCEDURE.md`. That is a separate document.
 
 ## 7. What this file refuses
 
@@ -74,7 +74,7 @@ A result figure, a curve, or a claim that a rule is safe because a simulation lo
 
 A secret, a key, an account name, or a wallet address.
 
-Filling `docs/risk/STOP_PROCEDURE.md` or treating it as Approved.
+Editing `docs/risk/STOP_PROCEDURE.md` in the same change as this file.
 
 ## 8. What would change a number
 
@@ -84,13 +84,6 @@ Change the fee floor if the BTC/USDT spot decision names a different pair of rat
 
 Add a second instrument only after a later decision. Then this file needs a cap on combined open risk. That cap is not invented here.
 
-Replace local paper with a testnet or a broker paper endpoint only in a new Approved issue that names which of those it is. This file would then need a rewrite, and the stop document would have to be Approved first.
+Turn on leverage or derivatives only after a separate decision entry. Then this file needs margin, liquidation, and funding limits. Those are not invented here.
 
-## Acceptance, as of this draft
-
-- Path is `docs/risk/RULES.md`. Yes.
-- Header is Draft, dated, owner unassigned. Yes.
-- Drawdown, size, risk per trade, stop, and paper bounds are stated as proposals. Yes.
-- No order path, live key, or live endpoint. Yes.
-- `STOP_PROCEDURE.md` is not edited. Yes.
-- Diff for this change should touch only this file under `docs/risk/`. Yes.
+Replace local paper with a testnet or a broker paper endpoint only in a new Approved issue that names which of those it is. This file would then need a rewrite, and the open questions and rehearsal in the stop document would have to be done first.
