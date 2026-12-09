@@ -3,7 +3,6 @@ Unit tests for Backtest Simulation Engine.
 """
 
 import pandas as pd
-import pytest
 
 from src.backtest.engine import BacktestEngine
 from src.risk.manager import RiskManager
