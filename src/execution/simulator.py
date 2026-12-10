@@ -6,6 +6,7 @@ No network order path, no live keys.
 """
 
 from src.portfolio.manager import PortfolioManager
+from src.risk.kill_switch import KillSwitch
 from src.risk.manager import RiskManager
 
 
@@ -13,6 +14,7 @@ class PaperExecutionSimulator:
     def __init__(self, portfolio: PortfolioManager, risk_manager: RiskManager):
         self.portfolio = portfolio
         self.risk_manager = risk_manager
+        self.kill_switch = KillSwitch()
         self.trade_history = []
 
     def execute_order(
@@ -24,8 +26,10 @@ class PaperExecutionSimulator:
         stop_loss_price: float = 0.0,
     ) -> dict:
         """
-        Execute a paper order after verifying risk limits.
+        Execute a paper order after verifying kill switch and risk limits.
         """
+        self.kill_switch.verify_operational()
+
         if not self.risk_manager.can_trade():
             raise RuntimeError(
                 "Execution blocked: RiskManager hard halt or daily brake is active."
