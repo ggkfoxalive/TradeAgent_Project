@@ -91,4 +91,7 @@ def test_daily_brake_reset_on_new_utc_day():
     )
 
     result = engine.run(df)
-    assert risk_manager.daily_braked is False or risk_manager.daily_start_equity == result["equity_curve"].iloc[2]["equity"]
+    assert (
+        risk_manager.daily_braked is False
+        or risk_manager.daily_start_equity == result["equity_curve"].iloc[2]["equity"]
+    )
