@@ -35,7 +35,7 @@ When pairing on code, agents must:
 
 ## Git
 
-- Branch from `main`. Never commit to `main`. Open a pull request.
+- Branch directly from `main` (clean base) for every new branch. Use appropriate branch prefixes matching the work type (`feat/` for features, `docs/` for documentation/research, `fix/` for bugs, `chore/` for maintenance, `refactor/` for refactoring). Never stack feature branches on top of each other. Never commit to `main`. Open a pull request.
 - Only an approved repository maintainer may merge to `main` (per `docs/development/WORKFLOW.md`).
 - `git status` before `git add`; add only the files the task names. If `.env` or a key file appears, stop.
 - Never force-push `main`. If a push is rejected, pull and reconcile.
