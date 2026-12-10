@@ -31,29 +31,36 @@ class OrderBookSnapshot:
 
 class DataNormalizer:
     @staticmethod
-    def normalize_binance_kline(raw_kline: list[Any]) -> OHLCVBar:
+    def normalize_binance_kline(raw_kline: list[Any] | dict[str, Any]) -> OHLCVBar:
         """
-        Normalizes a raw Binance kline list:
-        [
-          0: open_time,
-          1: open,
-          2: high,
-          3: low,
-          4: close,
-          5: volume,
-          ...
-        ]
+        Normalizes a raw Binance kline:
+        - REST API list format: [open_time, open, high, low, close, volume, ...]
+        - WebSocket dict format: {"t": open_time, "o": open, "h": high, "l": low, "c": close, "v": volume, ...}
+          or event dict: {"e": "kline", "k": {...}}
         """
-        open_time = datetime.fromtimestamp(int(raw_kline[0]) / 1000.0, tz=UTC)
-        return OHLCVBar(
-            timestamp=open_time,
-            open=float(raw_kline[1]),
-            high=float(raw_kline[2]),
-            low=float(raw_kline[3]),
-            close=float(raw_kline[4]),
-            volume=float(raw_kline[5]),
-            source="binance",
-        )
+        if isinstance(raw_kline, dict):
+            k = raw_kline.get("k", raw_kline)
+            open_time = datetime.fromtimestamp(int(k["t"]) / 1000.0, tz=UTC)
+            return OHLCVBar(
+                timestamp=open_time,
+                open=float(k["o"]),
+                high=float(k["h"]),
+                low=float(k["l"]),
+                close=float(k["c"]),
+                volume=float(k["v"]),
+                source="binance",
+            )
+        else:
+            open_time = datetime.fromtimestamp(int(raw_kline[0]) / 1000.0, tz=UTC)
+            return OHLCVBar(
+                timestamp=open_time,
+                open=float(raw_kline[1]),
+                high=float(raw_kline[2]),
+                low=float(raw_kline[3]),
+                close=float(raw_kline[4]),
+                volume=float(raw_kline[5]),
+                source="binance",
+            )
 
     @staticmethod
     def normalize_coingecko_market_chart(
