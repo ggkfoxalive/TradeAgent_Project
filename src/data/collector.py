@@ -96,4 +96,23 @@ class BinanceSpotCollector:
         # and then reject sort_values(by=...). Runtime behaviour is unchanged.
         clean_df = cast(pd.DataFrame, df[cols].drop_duplicates())
         sorted_df = clean_df.sort_values(by="timestamp")
-        return sorted_df.reset_index(drop=True)
+        result_df = sorted_df.reset_index(drop=True)
+        self.save_cache(result_df)
+        return result_df
+
+    def get_cache_filepath(self) -> Path:
+        return self.cache_dir / f"{self.symbol}_{self.interval}.csv"
+
+    def save_cache(self, df: pd.DataFrame) -> Path:
+        filepath = self.get_cache_filepath()
+        df.to_csv(filepath, index=False)
+        return filepath
+
+    def load_cache(self) -> pd.DataFrame | None:
+        filepath = self.get_cache_filepath()
+        if filepath.exists():
+            df = pd.read_csv(filepath)
+            if "timestamp" in df.columns:
+                df["timestamp"] = pd.to_datetime(df["timestamp"])
+            return df
+        return None
